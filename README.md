@@ -4,11 +4,13 @@ An open-source GitHub repository containing Python project ideas, steps, tips, a
 
 This repository is designed to help Python learners at all levels, starting with beginner-friendly projects and gradually progressing to more advanced ones. Each project includes clear instructions and a working code implementation.
 
-**Total Projects:** 62
+**Total Projects:** 72
 ---
-**Total Beginner Projects:** 35
+**Total Beginner Projects:** 40
 
 **Total Intermediate Projects:** 22
+
+**Total Advanced Projects:** 5
 
 **Total Tkinter Projects:** 5
 
@@ -21,6 +23,25 @@ This repository is designed to help Python learners at all levels, starting with
 5. [License](#license)
 
 ## Latest Changes
+
+<details open>
+<summary>Latest changes (December 2026)</summary>
+
+- Added five new **Beginner** projects:
+  - **Password Strength Checker** -- entropy estimate plus penalties for common passwords, keyboard runs, and sequences, with concrete improvement tips.
+  - **Number to Words** -- spell out integers, decimals, and ordinals, including British "and".
+  - **Word Frequency Counter** -- count words from a file, argument, or pipe and draw a bar chart.
+  - **Coin Change Counter** -- greedy versus dynamic programming, and the coin sets where greedy loses.
+  - **Nim Game** -- play against a computer that uses the XOR nim-sum strategy and never loses, with a misère mode.
+- Added five new **Advanced** projects, in a new `/Advanced` folder:
+  - **A* Pathfinder** -- A*, Dijkstra, and greedy best-first races on a weighted grid, with PNG export.
+  - **Text Diff Tool** -- an LCS diff engine with unified, context, side-by-side, and HTML output.
+  - **JSON Query Engine** -- a JSONPath-style query language with wildcards, recursive descent, slices, and filters.
+  - **Graph Algorithms Toolkit** -- BFS, Dijkstra, Bellman-Ford, topological sort, SCCs, and minimum spanning trees.
+  - **Expression Parser & Calculator** -- lexer, recursive-descent parser, and evaluator, with no `eval()` in sight.
+- All new projects use only the Python standard library, stay compatible with Python 3.6+, and ship with a `--test` mode.
+
+</details>
 
 <details>
 <summary>Latest changes (November 2026)</summary>
@@ -100,6 +121,11 @@ Browse all projects in `Python Projects`, from beginner to advanced projects.
 | [Vowel & Consonant Counter](#33-vowel--consonant-counter) | Beginner | 1.0/10 |
 | [Roman Numeral Converter](#34-roman-numeral-converter) | Beginner | 2.0/10 |
 | [Grade Calculator](#35-grade-calculator) | Beginner | 2.0/10 |
+| [Password Strength Checker](#36-password-strength-checker) | Beginner | 2.5/10 |
+| [Number to Words](#37-number-to-words) | Beginner | 3.0/10 |
+| [Word Frequency Counter](#38-word-frequency-counter) | Beginner | 3.0/10 |
+| [Coin Change Counter](#39-coin-change-counter) | Beginner | 4.0/10 |
+| [Nim Game](#40-nim-game-unbeatable-computer) | Beginner | 4.5/10 |
 | --- | --- | --- |
 | [Tic Tac Toe](#1-tic-tac-toe) | Intermediate | 6.0/10 |
 | [Text-based Adventure Game](#2-text-based-adventure-game) | Intermediate | 5.5/10 |
@@ -123,6 +149,12 @@ Browse all projects in `Python Projects`, from beginner to advanced projects.
 | [Maze Generator & Solver](#20-maze-generator--solver) | Intermediate | 7.5/10 |
 | [Fibonacci Word Fractal](#21-fibonacci-word-fractal) | Intermediate | 6.5/10 |
 | [Mandelbulb Raymarcher](#22-mandelbulb-raymarcher) | Intermediate | 8.5/10 |
+| --- | --- | --- |
+| [A* Pathfinder](#1-a-pathfinder) | Advanced | 9.0/10 |
+| [Text Diff Tool](#2-text-diff-tool) | Advanced | 8.5/10 |
+| [JSON Query Engine](#3-json-query-engine) | Advanced | 8.5/10 |
+| [Graph Algorithms Toolkit](#4-graph-algorithms-toolkit) | Advanced | 9.0/10 |
+| [Expression Parser & Calculator](#5-expression-parser--calculator) | Advanced | 9.0/10 |
 | --- | --- | --- |
 | [Hello Tkinter](#1-hello-tkinter) | Tkinter | 1.0/10 |
 | [Interactive Text Toggle](#2-interactive-text-toggle) | Tkinter | 2.5/10 |
@@ -1199,6 +1231,126 @@ These projects are ideal for those new to Python. Each project includes a descri
 
   </details>
 
+### 36. Password Strength Checker
+
+- **Difficulty**: 2.5/10
+- **Description**: Score a password from 0 to 100, estimate its entropy in bits, and explain exactly what makes it weak -- common passwords, repeated characters, keyboard runs, sequences, dates, and missing character types.
+- **Solution**: [Beginner/36_password_strength_checker.py](Beginner/36_password_strength_checker.py)
+- **Run**: `python Beginner/36_password_strength_checker.py` (add `--password "Tr0ub4dor&3"` to skip the prompt, or `--test` for the self-checks).
+- **Steps**:
+  1. Work out the character pool size (lower case, upper case, digits, symbols) the password draws from.
+  2. Estimate entropy as `length * log2(pool)`.
+  3. Subtract points for patterns a cracker tries first: dictionary words, `aaa` runs, `qwerty`, `abc`/`321` sequences, four-digit PINs, and years.
+  4. Map the remaining score to a label from Very Weak to Very Strong and list concrete improvement tips.
+- **Tips**:
+  <details><summary>Tip 1:</summary>
+
+  Length beats complexity: a long passphrase from a big pool has more entropy than a short string with one symbol swapped in.
+
+  </details>
+
+  <details><summary>Tip 2:</summary>
+
+  Return a dict from the analysis function and print it separately -- the scoring is then easy to unit test and to reuse in a web form or password manager.
+
+  </details>
+
+### 37. Number to Words
+
+- **Difficulty**: 3.0/10
+- **Description**: Spell out numbers in English, the way you would read them aloud: `42` becomes "forty-two", `1234` becomes "one thousand two hundred thirty-four", and `3.14` becomes "three point one four". Also handles negative numbers, British "and", and ordinals (1st -> "first").
+- **Solution**: [Beginner/37_number_to_words.py](Beginner/37_number_to_words.py)
+- **Run**: `python Beginner/37_number_to_words.py --number 1234` (add `--british` for "one thousand two hundred and thirty-four", `--ordinal` for "one thousand two hundred thirty-fourth", or `--test`).
+- **Steps**:
+  1. Spell the numbers 0-19 from a lookup table and 20-99 from a tens table plus `-`.
+  2. Split a big number into groups of three digits and spell each group, adding "thousand", "million", and so on.
+  3. Split decimals at the point and read the digits after it one by one.
+  4. Build ordinals by changing only the last word, with special cases for first, second, third, fifth, eighth, ninth, and twelfth.
+- **Tips**:
+  <details><summary>Tip 1:</summary>
+
+  `divmod(number, 1000)` peels off groups of three digits one at a time, which keeps the code short no matter how long the number is.
+
+  </details>
+
+  <details><summary>Tip 2:</summary>
+
+  The teens are the exception to every rule -- handle 10-19 before you touch the tens table, or you will get "one ten".
+
+  </details>
+
+### 38. Word Frequency Counter
+
+- **Difficulty**: 3.0/10
+- **Description**: Read a piece of text from the command line, a file, or a pipe, then count how often each word appears and draw the top results as a horizontal bar chart, along with simple reading statistics.
+- **Solution**: [Beginner/38_word_frequency_counter.py](Beginner/38_word_frequency_counter.py)
+- **Run**: `python Beginner/38_word_frequency_counter.py --file poem.txt --top 10` (or `--text "the cat and the hat"`, or pipe text in with `--stdin`; add `--test`).
+- **Steps**:
+  1. Split the text on whitespace and lower-case every word.
+  2. Strip punctuation from the edges of each word but keep apostrophes inside it, so `don't` stays intact.
+  3. Count the words with `collections.Counter` and take the `most_common()` slice.
+  4. Scale each bar length to the highest count and pad the word column so the chart lines up.
+- **Tips**:
+  <details><summary>Tip 1:</summary>
+
+  `Counter.most_common(n)` already sorts by count, so you rarely need to sort anything yourself.
+
+  </details>
+
+  <details><summary>Tip 2:</summary>
+
+  Use `string.punctuation` and remove `'` from it once, instead of writing your own list of symbols by hand.
+
+  </details>
+
+### 39. Coin Change Counter
+
+- **Difficulty**: 4.0/10
+- **Description**: Work out the fewest coins needed to make an amount of change, then compare the greedy answer with the guaranteed-optimal answer from dynamic programming -- and see exactly how greedy fails for some coin sets.
+- **Solution**: [Beginner/39_coin_change_counter.py](Beginner/39_coin_change_counter.py)
+- **Run**: `python Beginner/39_coin_change_counter.py --amount 263` (amounts are in the smallest unit, such as pence; try `--amount 40 --coins 1 20 25`, or `--test`).
+- **Steps**:
+  1. Write the greedy solution: take as many of the biggest coin as fit, then move down.
+  2. Build a `best` table where `best[i]` is the fewest coins that make `i`, filling it one value at a time.
+  3. Record which coin was used last for each value, then walk backwards to rebuild the actual coins.
+  4. Print both answers and point out when greedy used extra coins.
+- **Tips**:
+  <details><summary>Tip 1:</summary>
+
+  Greedy is only correct when each coin is a multiple of the one below it (1, 2, 5, 10, ...). With coins 1, 20, and 25, making 40 greedily takes sixteen coins but 20 + 20 takes just two.
+
+  </details>
+
+  <details><summary>Tip 2:</summary>
+
+  The `last_coin` array is the trick that turns a "minimum cost" table into an actual list of coins -- without it you know the count but not the answer.
+
+  </details>
+
+### 40. Nim Game (Unbeatable Computer)
+
+- **Difficulty**: 4.5/10
+- **Description**: Play Nim against a computer that is mathematically unbeatable. The winning strategy comes from binary arithmetic: XOR all the pile sizes together and always leave your opponent a position where that XOR is zero. Includes a misère mode where taking the last object loses.
+- **Solution**: [Beginner/40_nim_game.py](Beginner/40_nim_game.py)
+- **Run**: `python Beginner/40_nim_game.py --piles 3 4 5` (add `--computer-first`, `--misere`, `--seed 7`, or `--test`).
+- **Steps**:
+  1. Store the piles as a list of sizes and print each one as a row of `o` characters.
+  2. Compute the nim-sum with `^` (XOR) across all piles.
+  3. If the nim-sum is not zero, find the pile where `pile ^ nim_sum` is smaller and shrink it to that value -- this always hands over a zero nim-sum.
+  4. Alternate turns, applying and validating removes, and stop when the last object is taken.
+- **Tips**:
+  <details><summary>Tip 1:</summary>
+
+  A zero nim-sum means "the player to move loses with perfect play". Every winning move is a move that makes it zero again -- there is always one when it is non-zero.
+
+  </details>
+
+  <details><summary>Tip 2:</summary>
+
+  Misère play flips the endgame: once every pile is size 0 or 1, you want to leave an odd number of objects, not zero.
+
+  </details>
+
 > [!NOTE]
 > Working code solutions are in the `/Beginner` folder.
 
@@ -1788,6 +1940,133 @@ These projects are ideal for those with experience in Python. Each project inclu
 
 > [!NOTE]
 > Working code solutions are in the `/Intermediate` folder.
+
+## Advanced Projects
+
+These projects assume you are comfortable with Python and are ready to dig into algorithms, parsers, and tooling.
+
+### 1. A* Pathfinder
+
+- **Difficulty**: 9.0/10
+- **Description**: Compare A* search with Dijkstra and greedy best-first on a weighted terrain grid, then export the map with every route overlaid as a PNG.
+- **Solution**: [Advanced/1_astar_pathfinder.py](Advanced/1_astar_pathfinder.py)
+- **Run**: `python Advanced/1_astar_pathfinder.py --size 25 --seed 3` (add `--show-path` to print the grid, `--output path.png` to save the image, or `--test`).
+- **Steps**:
+  1. Load a grid where every cell has a terrain cost and walls are impassable.
+  2. Implement one priority-queue search skeleton and switch the priority function for each algorithm.
+  3. Scale the heuristic by the cheapest terrain cost so it never overestimates, keeping A* optimal.
+  4. Report path cost, cells visited, and peak frontier size, then save an overlaid PNG.
+- **Tips**:
+  <details><summary>Tip 1:</summary>
+
+  In a terminal report the honest comparison is visited cells, not path length: A* costs the same as Dijkstra but settles far fewer cells.
+
+  </details>
+
+  <details><summary>Tip 2:</summary>
+
+  Use an admissible heuristic (one that never overestimates) and A* finds the shortest path without exploring the whole map.
+
+  </details>
+
+### 2. Text Diff Tool
+
+- **Difficulty**: 8.5/10
+- **Description**: Compute line-by-line diffs from an LCS implementation and render them as unified, context, side-by-side, or standalone HTML output.
+- **Solution**: [Advanced/2_text_diff_tool.py](Advanced/2_text_diff_tool.py)
+- **Run**: `python Advanced/2_text_diff_tool.py old.txt new.txt` (add `--format side-by-side`, `--format html --output diff.html`, or `--test`).
+- **Steps**:
+  1. Build the LCS length table for two lists of lines.
+  2. Walk the table to emit an equal/remove/add edit script.
+  3. Trim the common prefix and suffix first so the table stays small for real files.
+  4. Group changes into hunks with a few lines of context and render each format.
+- **Tips**:
+  <details><summary>Tip 1:</summary>
+
+  The prefix/suffix trim is the single biggest speed-up: a one-line change in a 10,000-line file only needs a 1x1 table.
+
+  </details>
+
+  <details><summary>Tip 2:</summary>
+
+  Return a different exit code when differences exist (1) versus none (0), so the tool chains like `diff` in a script.
+
+  </details>
+
+### 3. JSON Query Engine
+
+- **Difficulty**: 8.5/10
+- **Description**: Query JSON documents with a small JSONPath-style language: keys, indices, wildcards, recursive descent, Python-style slices, and filters with comparisons.
+- **Solution**: [Advanced/3_json_query_engine.py](Advanced/3_json_query_engine.py)
+- **Run**: `python Advanced/3_json_query_engine.py --file data.json --path '$.users[?(@.age >= 30)].name'` (or `--json '{"a": [1, 2]}' --path '$.a[-1]'`, or `--test`).
+- **Steps**:
+  1. Parse a path into steps, tracking positions so errors are reported clearly.
+  2. Evaluate steps over a list of candidates, so wildcards can fan out to many matches.
+  3. Track the path of every match so results can say where a value was found.
+  4. Implement recursive descent and filters on top of the same step machinery.
+- **Tips**:
+  <details><summary>Tip 1:</summary>
+
+  Keep the evaluator working on a *list* of candidates from the start, even when the path is unambiguous -- otherwise a wildcard further along the path forces a rewrite.
+
+  </details>
+
+  <details><summary>Tip 2:</summary>
+
+  Filters that compare numbers with strings should return "no match", not raise `TypeError`; wrap the comparison in a guard.
+
+  </details>
+
+### 4. Graph Algorithms Toolkit
+
+- **Difficulty**: 9.0/10
+- **Description**: A reusable adjacency-list graph with BFS, Dijkstra, Bellman-Ford, topological sort, cycle detection, Tarjan's strongly connected components, and Kruskal/Prim minimum spanning trees.
+- **Solution**: [Advanced/4_graph_algorithms.py](Advanced/4_graph_algorithms.py)
+- **Run**: `python Advanced/4_graph_algorithms.py --demo` (add `--directed`, `--file graph.txt --source A --sink D`, `--random 12 --edges 20`, or `--test`).
+- **Steps**:
+  1. Store edges as `(neighbour, weight)` adjacency lists and track unique edges for undirected graphs.
+  2. Implement Dijkstra with a heap and a settled set, and Bellman-Ford for negative weights.
+  3. Detect cycles, and use Kahn's algorithm for a topological order or Tarjan's algorithm for SCCs.
+  4. Grow a spanning tree with union-find (Kruskal) or a heap of edges (Prim), and compare totals.
+- **Tips**:
+  <details><summary>Tip 1:</summary>
+
+  Write the algorithms iteratively. A recursive DFS on a graph with thousands of nodes can exceed Python's recursion limit.
+
+  </details>
+
+  <details><summary>Tip 2:</summary>
+
+  Union-find with path compression and union-by-rank makes Kruskal's edge loop nearly O(E log E), dominated by the sort.
+
+  </details>
+
+### 5. Expression Parser & Calculator
+
+- **Difficulty**: 9.0/10
+- **Description**: A real calculator: a lexer, a recursive-descent parser that builds an abstract syntax tree, and an evaluator supporting precedence, unary minus, right-associative powers, functions, constants, and variables.
+- **Solution**: [Advanced/5_expression_parser.py](Advanced/5_expression_parser.py)
+- **Run**: `python Advanced/5_expression_parser.py --expression "sqrt(16) + max(2, 7, 1)"` (add `--var x=3` for variables, `--tree` to print the AST, or `--test`).
+- **Steps**:
+  1. Tokenize numbers (including `2e3`), names, operators, and brackets, recording each token's position.
+  2. Parse with precedence climbing: `+ -`, then `* / // %`, then `^`, and unary minus in between.
+  3. Build AST tuples such as `("binary", "*", left, right)` and print them as an indented tree.
+  4. Evaluate the tree against a whitelist of maths functions, turning division by zero and domain errors into friendly messages.
+- **Tips**:
+  <details><summary>Tip 1:</summary>
+
+  Power is right associative: `2^3^2` is `2^(3^2) = 512`, not `(2^3)^2 = 64`. Re-enter the parser with the same precedence instead of one higher.
+
+  </details>
+
+  <details><summary>Tip 2:</summary>
+
+  Never call `eval()` on user input. A tokenizer plus a whitelist of functions gives you the same power without letting arbitrary Python run.
+
+  </details>
+
+> [!NOTE]
+> Working code solutions are in the `/Advanced` folder.
 
 ## Tkinter Projects
 
